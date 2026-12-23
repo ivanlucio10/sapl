@@ -44,16 +44,24 @@
   </section>
 
   <div class="tm-pauta-lay">
-    <nav class="tm-pauta-idx hidden-print">
-      <a href="#tm-pauta-corresp">{% trans 'Correspondências' %} <i>{{ correspondencias|length }}</i></a>
-      <a href="#tm-pauta-exped">{% trans 'Expedientes' %} <i>{{ expedientes|length }}</i></a>
-      <a href="#tm-pauta-matexp">{% trans 'Matérias do Expediente' %} <i>{{ materia_expediente|length }}</i></a>
-      <a href="#tm-pauta-ordem">{% trans 'Ordem do Dia' %} <i>{{ materias_ordem|length }}</i></a>
+    <nav class="tm-pauta-idx hidden-print" aria-label="{% trans 'Seções da pauta' %}">
+      <button type="button" class="tm-pauta-idx__btn" data-toggle="dropdown" data-offset="0,6"
+              aria-expanded="false" aria-controls="tm-pauta-secoes">
+        <span class="fas fa-list-ul" aria-hidden="true"></span>
+        {% trans 'Ir para a seção' %}
+        <span class="fas fa-chevron-down" aria-hidden="true"></span>
+      </button>
+      <div class="dropdown-menu" id="tm-pauta-secoes">
+        <a class="dropdown-item" href="#tm-pauta-corresp">{% trans 'Correspondências' %} <i>{{ correspondencias|length }}</i></a>
+        <a class="dropdown-item" href="#tm-pauta-exped">{% trans 'Expedientes' %} <i>{{ expedientes|length }}</i></a>
+        <a class="dropdown-item" href="#tm-pauta-matexp">{% trans 'Matérias do Expediente' %} <i>{{ materia_expediente|length }}</i></a>
+        <a class="dropdown-item" href="#tm-pauta-ordem">{% trans 'Ordem do Dia' %} <i>{{ materias_ordem|length }}</i></a>
+      </div>
     </nav>
 
     <div class="tm-pauta-body">
 
-      <section class="tm-pauta-sec" id="tm-pauta-corresp">
+      <section class="tm-pauta-sec" id="tm-pauta-corresp" tabindex="-1">
         <h2>{% trans 'Correspondências' %} <span>{{ correspondencias|length }}</span></h2>
         {% for c in correspondencias %}
           <div class="tm-pauta-corresp">
@@ -67,7 +75,7 @@
         {% endfor %}
       </section>
 
-      <section class="tm-pauta-sec" id="tm-pauta-exped">
+      <section class="tm-pauta-sec" id="tm-pauta-exped" tabindex="-1">
         <h2>{% trans 'Expedientes' %} <span>{{ expedientes|length }}</span></h2>
         {% for e in expedientes %}
           <details class="tm-pauta-exp">
@@ -79,7 +87,7 @@
         {% endfor %}
       </section>
 
-      <section class="tm-pauta-sec" id="tm-pauta-matexp">
+      <section class="tm-pauta-sec" id="tm-pauta-matexp" tabindex="-1">
         <h2>{% trans 'Matérias do Expediente' %} <span>{{ materia_expediente|length }}</span></h2>
         {% for m in materia_expediente %}
           {% include "sessao/pauta_sessao_item.html" %}
@@ -88,7 +96,7 @@
         {% endfor %}
       </section>
 
-      <section class="tm-pauta-sec" id="tm-pauta-ordem">
+      <section class="tm-pauta-sec" id="tm-pauta-ordem" tabindex="-1">
         <h2>{% trans 'Matérias da Ordem do Dia' %} <span>{{ materias_ordem|length }}</span></h2>
         {% if materias_ordem %}
           {% for m in materias_ordem %}
