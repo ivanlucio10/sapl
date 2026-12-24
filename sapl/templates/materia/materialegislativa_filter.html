@@ -188,12 +188,7 @@
                   {% endif %}
 
                   <footer class="tm-mat__foot">
-                    {% if m.texto_original %}
-                      <a class="tm-doc tm-doc--original" href="{{m.texto_original.url}}" title="Texto original (PDF)">
-                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>
-                        Texto Original <small>PDF</small>
-                      </a>
-                    {% endif %}
+                    {% include "crud/texto_original.html" with arquivo=m.texto_original titulo=_("Texto original") only %}
                     {% if m.texto_articulado.exists %}
                       <a class="tm-doc tm-doc--compilado" href="{% url 'sapl.materia:materia_ta' m.id%}">
                         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
